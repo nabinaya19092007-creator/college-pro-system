@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CollegePro - Faculty</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fb}
+nav{background:#1e3a8a;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#facc15}
+.container{max-width:1100px;margin:35px auto;padding:0 20px;text-align:center}
+h1{color:#1e3a8a;margin-bottom:20px}
+#search{width:100%;max-width:500px;padding:13px;border:1px solid #ccc;border-radius:25px;margin-bottom:30px}
+.grid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.card{background:#fff;width:260px;padding:28px;border-radius:16px;box-shadow:0 4px 15px #0002}
+.avatar{font-size:60px;margin-bottom:12px}
+.card h3{color:#1e3a8a;margin-bottom:8px}
+.card p{color:#555;margin:5px 0}
+.badge{display:inline-block;background:#dbeafe;color:#1e3a8a;padding:5px 14px;border-radius:15px;font-weight:bold;margin-top:10px}
+button{background:#2563eb;color:#fff;border:none;padding:11px 22px;border-radius:22px;font-weight:bold;cursor:pointer;margin-top:16px}
+button:hover{background:#1e3a8a}
+footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:45px}
+</style>
+</head>
+<body>
+<nav>
+<h2>🎓 CollegePro</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="students.html">Students</a>
+<a href="courses.html">Courses</a>
+<a href="faculty.html">Faculty</a>
+<a href="login.html">Login</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>👩‍🏫 Our Faculty</h1>
+<input id="search" placeholder="🔍 Search faculty..." onkeyup="searchFaculty()">
+
+<div class="grid">
+<div class="card"><div class="avatar">👩‍🏫</div><h3>Dr. Priya Nair</h3><p>Professor</p><p>Experience: 15 Years</p><span class="badge">CSE</span><br><button onclick="viewProfile('Dr. Priya Nair','CSE')">View Profile</button></div>
+<div class="card"><div class="avatar">👨‍🏫</div><h3>Prof. Rajesh Kumar</h3><p>Associate Professor</p><p>Experience: 12 Years</p><span class="badge">ECE</span><br><button onclick="viewProfile('Prof. Rajesh Kumar','ECE')">View Profile</button></div>
+<div class="card"><div class="avatar">👩‍🔬</div><h3>Dr. Anitha Rao</h3><p>Professor</p><p>Experience: 18 Years</p><span class="badge">EEE</span><br><button onclick="viewProfile('Dr. Anitha Rao','EEE')">View Profile</button></div>
+<div class="card"><div class="avatar">👨‍🔧</div><h3>Prof. Karthik Raj</h3><p>Assistant Professor</p><p>Experience: 8 Years</p><span class="badge">MECH</span><br><button onclick="viewProfile('Prof. Karthik Raj','MECH')">View Profile</button></div>
+<div class="card"><div class="avatar">👩‍💻</div><h3>Dr. Sneha Patel</h3><p>Professor</p><p>Experience: 14 Years</p><span class="badge">IT</span><br><button onclick="viewProfile('Dr. Sneha Patel','IT')">View Profile</button></div>
+<div class="card"><div class="avatar">👨‍🏗️</div><h3>Prof. Vijay Singh</h3><p>Associate Professor</p><p>Experience: 10 Years</p><span class="badge">CIVIL</span><br><button onclick="viewProfile('Prof. Vijay Singh','CIVIL')">View Profile</button></div>
+</div>
+</div>
+
+<footer>© 2026 CollegePro | College Management System</footer>
+
+<script>
+function viewProfile(name,dept){
+alert(name + '\nDepartment: ' + dept + '\nCollegePro Faculty ✅');
+}
+function searchFaculty(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?'':'none';
+});
+}
+</script>
+</body>
+</html>

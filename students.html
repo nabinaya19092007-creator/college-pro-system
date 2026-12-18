@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CollegePro - Students</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fb}
+nav{background:#1e3a8a;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#facc15}
+.container{max-width:1000px;margin:35px auto;padding:0 20px}
+h1{text-align:center;color:#1e3a8a;margin-bottom:25px}
+.form{background:#fff;padding:25px;border-radius:15px;box-shadow:0 4px 15px #0002;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+input,select{flex:1;min-width:160px;padding:12px;border:1px solid #ccc;border-radius:8px}
+button{background:#2563eb;color:#fff;border:none;padding:12px 24px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#1e3a8a}
+table{width:100%;background:#fff;border-collapse:collapse;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px #0002}
+th{background:#1e3a8a;color:#fff;padding:14px}
+td{padding:13px;text-align:center;border-bottom:1px solid #eee}
+.del{background:#dc2626;padding:7px 14px}
+footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:40px}
+</style>
+</head>
+<body>
+<nav>
+<h2>🎓 CollegePro</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="students.html">Students</a>
+<a href="courses.html">Courses</a>
+<a href="faculty.html">Faculty</a>
+<a href="login.html">Login</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>👨‍🎓 Student Management</h1>
+
+<div class="form">
+<input id="name" placeholder="Student Name">
+<input id="roll" placeholder="Roll Number">
+<select id="dept">
+<option>CSE</option><option>ECE</option><option>EEE</option>
+<option>MECH</option><option>CIVIL</option><option>IT</option>
+</select>
+<button onclick="addStudent()">+ Add Student</button>
+</div>
+
+<input id="search" placeholder="🔍 Search student..." onkeyup="searchStudent()" style="width:100%;margin-bottom:18px">
+
+<table>
+<tr><th>Name</th><th>Roll No</th><th>Department</th><th>Action</th></tr>
+<tbody id="list">
+<tr><td>Priya Sharma</td><td>101</td><td>CSE</td><td><button class="del" onclick="this.closest('tr').remove()">Delete</button></td></tr>
+<tr><td>Arun Kumar</td><td>102</td><td>ECE</td><td><button class="del" onclick="this.closest('tr').remove()">Delete</button></td></tr>
+<tr><td>Divya Rani</td><td>103</td><td>IT</td><td><button class="del" onclick="this.closest('tr').remove()">Delete</button></td></tr>
+</tbody>
+</table>
+</div>
+
+<footer>© 2026 CollegePro | College Management System</footer>
+
+<script>
+function addStudent(){
+let n=document.getElementById('name').value;
+let r=document.getElementById('roll').value;
+let d=document.getElementById('dept').value;
+if(n==''||r==''){alert('Name and Roll Number enter pannunga');return;}
+let row=document.createElement('tr');
+row.innerHTML=`<td>${n}</td><td>${r}</td><td>${d}</td><td><button class="del" onclick="this.closest('tr').remove()">Delete</button></td>`;
+document.getElementById('list').appendChild(row);
+document.getElementById('name').value='';
+document.getElementById('roll').value='';
+alert('Student Added Successfully ✅');
+}
+function searchStudent(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('#list tr').forEach(row=>{
+row.style.display=row.innerText.toLowerCase().includes(q)?'':'none';
+});
+}
+</script>
+</body>
+</html>

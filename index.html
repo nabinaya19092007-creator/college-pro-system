@@ -3,129 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CollegePro - College Management System</title>
+<title>CollegePro - Home</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#eaf4ff;color:#123}
-.sidebar{position:fixed;left:0;top:0;width:230px;height:100%;background:#0b5ed7;color:white;padding:20px}
-.sidebar h2{margin-bottom:25px}
-.sidebar a{display:block;color:white;text-decoration:none;padding:12px;margin:6px 0;border-radius:8px;cursor:pointer}
-.sidebar a:hover,.sidebar a.active{background:#084298}
-.main{margin-left:230px;padding:20px}
-.topbar{background:white;padding:15px 20px;border-radius:12px;display:flex;justify-content:space-between;margin-bottom:20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
-.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px #0002}
-.card h3{color:#0b5ed7;font-size:28px}
-.section{display:none;background:white;padding:20px;border-radius:12px}
-.section.active{display:block}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}
-th{background:#dbeafe}
-input,select{padding:10px;margin:5px;border:1px solid #ccc;border-radius:8px}
-button{background:#0b5ed7;color:white;border:0;padding:10px 15px;border-radius:8px;cursor:pointer}
-.badge{background:#d1fae5;padding:4px 8px;border-radius:20px}
-@media(max-width:700px){.sidebar{width:70px}.sidebar h2,.sidebar a{font-size:12px}.main{margin-left:70px}}
+body{background:#f4f6fb;color:#222}
+nav{background:#1e3a8a;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+nav h2{font-size:26px}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#facc15}
+.hero{text-align:center;padding:70px 20px;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff}
+.hero h1{font-size:44px;margin-bottom:15px}
+.hero p{font-size:18px;margin-bottom:25px}
+.btn{background:#facc15;color:#000;padding:13px 28px;border:none;border-radius:25px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.stats{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:40px 5%}
+.card{background:#fff;width:220px;padding:30px;text-align:center;border-radius:15px;box-shadow:0 4px 15px #0002}
+.card h2{font-size:36px;color:#2563eb}
+.section{text-align:center;padding:20px 5% 50px}
+.grid{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:25px}
+.box{background:#fff;width:280px;padding:25px;border-radius:15px;box-shadow:0 4px 15px #0002}
+.box h3{color:#1e3a8a;margin-bottom:10px}
+footer{background:#111827;color:#fff;text-align:center;padding:20px}
 </style>
 </head>
 <body>
-<div class="sidebar">
+<nav>
 <h2>🎓 CollegePro</h2>
-<a onclick="show('dashboard',this)" class="active">Dashboard</a>
-<a onclick="show('students',this)">Students</a>
-<a onclick="show('faculty',this)">Faculty</a>
-<a onclick="show('courses',this)">Courses</a>
-<a onclick="show('departments',this)">Departments</a>
-<a onclick="show('attendance',this)">Attendance</a>
-<a onclick="show('timetable',this)">Timetable</a>
-<a onclick="show('grades',this)">Grades</a>
-<a onclick="show('fees',this)">Fees</a>
+<div>
+<a href="index.html">Home</a>
+<a href="students.html">Students</a>
+<a href="courses.html">Courses</a>
+<a href="faculty.html">Faculty</a>
+<a href="login.html">Login</a>
 </div>
-<div class="main">
-<div class="topbar"><h2 id="title">Dashboard</h2><span>Admin 👤</span></div>
-<div id="dashboard" class="section active">
-<div class="cards">
-<div class="card"><h3 id="totalStudents">0</h3><p>Total Students</p></div>
-<div class="card"><h3>25</h3><p>Total Faculty</p></div>
-<div class="card"><h3>40</h3><p>Total Courses</p></div>
-<div class="card"><h3>6</h3><p>Departments</p></div>
-<div class="card"><h3>92%</h3><p>Attendance</p></div>
-<div class="card"><h3>₹8.5L</h3><p>Fees Collected</p></div>
+</nav>
+
+<section class="hero">
+<h1>Welcome to CollegePro</h1>
+<p>Manage Students, Courses and Faculty in one smart system.</p>
+<a class="btn" href="students.html">View Students</a>
+</section>
+
+<section class="stats">
+<div class="card"><h2>2500+</h2><p>Students</p></div>
+<div class="card"><h2>120+</h2><p>Faculty</p></div>
+<div class="card"><h2>45+</h2><p>Courses</p></div>
+<div class="card"><h2>98%</h2><p>Results</p></div>
+</section>
+
+<section class="section">
+<h2>Our Features</h2>
+<div class="grid">
+<div class="box"><h3>👨‍🎓 Student Management</h3><p>Add, search and manage student records easily.</p></div>
+<div class="box"><h3>📚 Course Management</h3><p>View all departments and course details.</p></div>
+<div class="box"><h3>👩‍🏫 Faculty Management</h3><p>Manage faculty profiles and subjects.</p></div>
 </div>
-<h3 style="margin-top:20px">Recent Students</h3>
-<table><thead><tr><th>Name</th><th>Department</th><th>Status</th></tr></thead><tbody id="recent"></tbody></table>
-</div>
-<div id="students" class="section">
-<h2>Student Management</h2>
-<input id="sname" placeholder="Student Name">
-<input id="semail" placeholder="Email">
-<select id="sdept"><option>Computer Science</option><option>Electronics</option><option>Mechanical</option><option>Civil</option></select>
-<select id="sstatus"><option>Active</option><option>Enrolled</option><option>Graduated</option></select>
-<button onclick="addStudent()">Add Student</button>
-<br><input placeholder="Search student..." onkeyup="searchStudent(this.value)">
-<table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="studentTable"></tbody></table>
-</div>
-<div id="faculty" class="section"><h2>Faculty Management</h2>
-<table><tr><th>Name</th><th>Department</th><th>Subject</th><th>Experience</th></tr>
-<tr><td>Dr. Priya Sharma</td><td>Computer Science</td><td>Data Structures</td><td>10 Years</td></tr>
-<tr><td>Prof. Raj Kumar</td><td>Electronics</td><td>Digital Circuits</td><td>8 Years</td></tr>
-<tr><td>Dr. Anitha</td><td>Mechanical</td><td>Thermodynamics</td><td>12 Years</td></tr></table></div>
-<div id="courses" class="section"><h2>Course Management</h2>
-<table><tr><th>Course</th><th>Code</th><th>Credits</th><th>Faculty</th></tr>
-<tr><td>Data Structures</td><td>CS101</td><td>4</td><td>Dr. Priya Sharma</td></tr>
-<tr><td>Database Management</td><td>CS102</td><td>4</td><td>Prof. Raj Kumar</td></tr>
-<tr><td>Web Development</td><td>CS103</td><td>3</td><td>Dr. Anitha</td></tr></table></div>
-<div id="departments" class="section"><h2>Department Management</h2>
-<div class="cards">
-<div class="card"><h3>CS</h3><p>Computer Science</p></div>
-<div class="card"><h3>ECE</h3><p>Electronics</p></div>
-<div class="card"><h3>MECH</h3><p>Mechanical</p></div>
-<div class="card"><h3>CIVIL</h3><p>Civil Engineering</p></div>
-</div></div>
-<div id="attendance" class="section"><h2>Attendance Tracking</h2>
-<table><tr><th>Student</th><th>Present</th><th>Absent</th><th>Percentage</th></tr>
-<tr><td>John Smith</td><td>45</td><td>5</td><td>90%</td></tr>
-<tr><td>Priya Devi</td><td>48</td><td>2</td><td>96%</td></tr>
-<tr><td>Arun Kumar</td><td>42</td><td>8</td><td>84%</td></tr></table></div>
-<div id="timetable" class="section"><h2>Timetable</h2>
-<table><tr><th>Day</th><th>9-10 AM</th><th>10-11 AM</th><th>11-12 PM</th></tr>
-<tr><td>Monday</td><td>Data Structures</td><td>Database</td><td>Web Development</td></tr>
-<tr><td>Tuesday</td><td>Maths</td><td>Data Structures</td><td>English</td></tr></table></div>
-<div id="grades" class="section"><h2>Grade Management</h2>
-<table><tr><th>Student</th><th>Subject</th><th>Marks</th><th>Grade</th></tr>
-<tr><td>John Smith</td><td>Data Structures</td><td>92</td><td>A+</td></tr>
-<tr><td>Priya Devi</td><td>Database</td><td>88</td><td>A</td></tr></table></div>
-<div id="fees" class="section"><h2>Fee Management</h2>
-<table><tr><th>Student</th><th>Total Fee</th><th>Paid</th><th>Status</th></tr>
-<tr><td>John Smith</td><td>₹50,000</td><td>₹50,000</td><td><span class="badge">Paid</span></td></tr>
-<tr><td>Priya Devi</td><td>₹50,000</td><td>₹25,000</td><td>Pending</td></tr></table></div>
-</div>
-<script>
-let students=[
-{id:1,name:"John Smith",email:"john@college.edu",dept:"Computer Science",status:"Active"},
-{id:2,name:"Priya Devi",email:"priya@college.edu",dept:"Electronics",status:"Enrolled"},
-{id:3,name:"Arun Kumar",email:"arun@college.edu",dept:"Mechanical",status:"Active"}
-];
-function show(id,el){
-document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'));
-el.classList.add('active');
-document.getElementById('title').innerText=el.innerText;
-}
-function render(list=students){
-studentTable.innerHTML=list.map(s=>`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.email}</td><td>${s.dept}</td><td><span class="badge">${s.status}</span></td><td><button onclick="delStudent(${s.id})">Delete</button></td></tr>`).join('');
-recent.innerHTML=students.slice(0,3).map(s=>`<tr><td>${s.name}</td><td>${s.dept}</td><td>${s.status}</td></tr>`).join('');
-totalStudents.innerText=students.length+1247;
-}
-function addStudent(){
-if(!sname.value)return alert("Name podu ma");
-students.push({id:students.length+1,name:sname.value,email:semail.value,dept:sdept.value,status:sstatus.value});
-sname.value=semail.value="";render();
-}
-function delStudent(id){students=students.filter(s=>s.id!=id);render()}
-function searchStudent(v){render(students.filter(s=>s.name.toLowerCase().includes(v.toLowerCase())))}
-render();
-</script>
+</section>
+
+<footer>© 2026 CollegePro | College Management System</footer>
 </body>
 </html>

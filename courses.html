@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CollegePro - Courses</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fb}
+nav{background:#1e3a8a;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#facc15}
+.container{max-width:1100px;margin:35px auto;padding:0 20px;text-align:center}
+h1{color:#1e3a8a;margin-bottom:20px}
+#search{width:100%;max-width:500px;padding:13px;border:1px solid #ccc;border-radius:25px;margin-bottom:30px}
+.grid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.card{background:#fff;width:300px;padding:28px;border-radius:16px;box-shadow:0 4px 15px #0002;text-align:left}
+.card h2{font-size:42px;margin-bottom:12px}
+.card h3{color:#1e3a8a;margin-bottom:10px}
+.card p{color:#555;margin:6px 0}
+button{background:#2563eb;color:#fff;border:none;padding:11px 22px;border-radius:22px;font-weight:bold;cursor:pointer;margin-top:15px}
+button:hover{background:#1e3a8a}
+footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:45px}
+</style>
+</head>
+<body>
+<nav>
+<h2>🎓 CollegePro</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="students.html">Students</a>
+<a href="courses.html">Courses</a>
+<a href="faculty.html">Faculty</a>
+<a href="login.html">Login</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>📚 Our Courses</h1>
+<input id="search" placeholder="🔍 Search course..." onkeyup="searchCourse()">
+
+<div class="grid" id="grid">
+<div class="card"><h2>💻</h2><h3>B.E Computer Science</h3><p>Duration: 4 Years</p><p>Seats: 180</p><p>Fees: ₹85,000 / Year</p><button onclick="enroll('CSE')">Enroll Now</button></div>
+<div class="card"><h2>📡</h2><h3>B.E Electronics</h3><p>Duration: 4 Years</p><p>Seats: 120</p><p>Fees: ₹80,000 / Year</p><button onclick="enroll('ECE')">Enroll Now</button></div>
+<div class="card"><h2>⚡</h2><h3>B.E Electrical</h3><p>Duration: 4 Years</p><p>Seats: 120</p><p>Fees: ₹78,000 / Year</p><button onclick="enroll('EEE')">Enroll Now</button></div>
+<div class="card"><h2>⚙️</h2><h3>B.E Mechanical</h3><p>Duration: 4 Years</p><p>Seats: 180</p><p>Fees: ₹82,000 / Year</p><button onclick="enroll('MECH')">Enroll Now</button></div>
+<div class="card"><h2>🏗️</h2><h3>B.E Civil</h3><p>Duration: 4 Years</p><p>Seats: 120</p><p>Fees: ₹75,000 / Year</p><button onclick="enroll('CIVIL')">Enroll Now</button></div>
+<div class="card"><h2>🌐</h2><h3>B.Tech Information Tech</h3><p>Duration: 4 Years</p><p>Seats: 180</p><p>Fees: ₹88,000 / Year</p><button onclick="enroll('IT')">Enroll Now</button></div>
+</div>
+</div>
+
+<footer>© 2026 CollegePro | College Management System</footer>
+
+<script>
+function enroll(course){
+alert(course + ' Course Enrolled Successfully ✅');
+window.location.href='login.html';
+}
+function searchCourse(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?'':'none';
+});
+}
+</script>
+</body>
+</html>
